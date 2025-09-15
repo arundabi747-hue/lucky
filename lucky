@@ -1,0 +1,538 @@
+<!doctype html>
+<html>
+<head>
+  <title>My First Page</title>
+</head>
+<body>
+  
+  <p>6(A)
+#include<stdio.h>
+int main(){
+int a[50],n,element;
+int i;
+printf("enter array size[1-50]:");
+scanf("%d",&n);
+printf("enter array element:");
+for(i=0;i<n;i++)
+scanf("%d",&a[i]);
+printf("enter element to search:");
+scanf("%d",&element);
+for(i=0;i<n;i++)
+{
+if(a[i]==element)
+{
+printf("%d found at position %d",element,i+1);
+return 0;
+}
+}
+printf("%d not found",element);
+return 0;
+}
+Found at position
+Not found at position
+6(B)
+#include <stdio.h>
+int main() {
+int i, first, last, middle, n, search, array[100];
+printf("Enter number of elements:\n");
+scanf("%d", &n);
+printf("Enter %d integers in sorted order\n", n);
+for(i = 0; i < n; i++) {
+scanf("%d", &array[i]);
+}
+printf("Enter value to find:\n");
+scanf("%d", &search);
+first = 0;
+last = n - 1;
+middle = (first + last) / 2;
+while(first <= last) {
+if(array[middle] < search)
+first = middle + 1;
+else if(array[middle] == search) {
+printf("%d found at location %d\n", search, middle + 1);
+return 0;
+} else
+last = middle - 1;
+middle = (first + last) / 2;
+}
+printf("%d is not present in the list\n", search);
+return 0;
+}
+Not found at position
+6(c)
+#include<stdio.h>
+int main(){
+int i,j,a,n,number[60];
+printf("enter the size of the array n\n");
+scanf("%d",&n);
+printf("enter the number\n");
+for(i=0;i<n;i++)
+scanf("%d",&number[i]);
+for(i=0;i<n;++i)
+{
+for(j=i+1;j<n;++j)
+{
+if(number[i]>number[j])
+{
+a=number[i];
+number[i]=number[j];
+number[j]=a;
+}
+}
+}
+printf("the number arranged ascending order are given location\n");
+for(i=0;i<n;++i)
+printf(" %d ",number[i]);
+}
+7 A
+#include <stdio.h>
+#include <stdlib.h>
+struct Node {
+int data;
+struct Node *left, *right;
+};
+struct Node* CreateTree() {
+int val;
+printf("Enter value (-1 for NULL): ");
+scanf("%d", &val);
+if (val == -1)
+return NULL;
+struct Node *node = (struct Node*)malloc(sizeof(struct Node));
+node->data = val;
+printf("Left child of %d:\n", val);
+node->left = CreateTree();
+printf("Right child of %d:\n", val);
+node->right = CreateTree();
+return node;
+}
+void Inorder(struct Node* root) {
+if (root == NULL) return;
+Inorder(root->left);
+printf("%d ", root->data);
+Inorder(root->right);
+}
+int main() {
+struct Node *root = CreateTree();
+printf("Inorder Traversal: ");
+Inorder(root);
+return 0;
+}
+Output:
+Enter value (-1 for NULL): 40
+Left child of 40:
+Enter value (-1 for NULL): 35
+Left child of 35:
+Enter value (-1 for NULL): 12
+Left child of 12:
+Enter value (-1 for NULL): -1
+Right child of 12:
+Enter value (-1 for NULL): -1
+Right child of 35:
+Enter value (-1 for NULL): 15
+Left child of 15:
+Enter value (-1 for NULL): -1
+Right child of 15:
+Enter value (-1 for NULL): -1
+Right child of 40:
+Enter value (-1 for NULL): 30
+Left child of 30:
+Enter value (-1 for NULL): -1
+Right child of 30:
+Enter value (-1 for NULL): 20
+Left child of 20:
+Enter value (-1 for NULL): -1
+Right child of 20:
+Enter value (-1 for NULL): -1
+Inorder Traversal: 12 35 15 40 30 20
+7 B
+#include <stdio.h>
+#include <stdlib.h>
+struct Node {
+int data;
+struct Node *left, *right;
+};
+struct Node* CreateTree() {
+int val;
+printf("Enter value (-1 for NULL): ");
+scanf("%d", &val);
+if (val == -1)
+return NULL;
+struct Node *node = (struct Node*)malloc(sizeof(struct Node));
+node->data = val;
+printf("Left child of %d:\n", val);
+node->left = CreateTree();
+printf("Right child of %d:\n", val);
+node->right = CreateTree();
+return node;
+}
+void Inorder(struct Node *root) {
+if (root) {
+Inorder(root->left);
+printf("%d ", root->data);
+Inorder(root->right);
+}
+}
+void Preorder(struct Node *r) {
+if (r) {
+printf("%d ", r->data);
+Preorder(r->left);
+Preorder(r->right);
+}
+}
+void Postorder(struct Node *r) {
+if (r) {
+Postorder(r->left);
+Postorder(r->right);
+printf("%d ", r->data);
+}
+}
+int main() {
+struct Node *root = CreateTree();
+printf("Inorder: ");
+Inorder(root);
+printf("\n");
+printf("Preorder: ");
+Preorder(root);
+printf("\n");
+printf("Postorder: ");
+Postorder(root);
+printf("\n");
+return 0;
+}
+Output
+Enter value (-1 for NULL): 80
+Left child of 80:
+Enter value (-1 for NULL): 99
+Left child of 99:
+Enter value (-1 for NULL): 70
+Left child of 70:
+Enter value (-1 for NULL): -1
+Right child of 70:
+Enter value (-1 for NULL): -1
+Right child of 99:
+Enter value (-1 for NULL): 20
+Left child of 20:
+Enter value (-1 for NULL): -1
+Right child of 20:
+Enter value (-1 for NULL): -1
+Right child of 80:
+Enter value (-1 for NULL): 101
+Left child of 101:
+Enter value (-1 for NULL): 11
+Left child of 11:
+Enter value (-1 for NULL): -1
+Right child of 11:
+Enter value (-1 for NULL): -1
+Right child of 101:
+Enter value (-1 for NULL): 13
+Left child of 13:
+Enter value (-1 for NULL): -1
+Right child of 13:
+Enter value (-1 for NULL): -1
+Inorder: 70 99 20 80 11 101 13
+Preorder: 80 99 70 20 101 11 13
+Postorder: 70 20 99 11 13 101 80
+=== Code Execution Successful ===
+8 B
+#include <stdio.h>
+#define MAX 50
+int heap[MAX], size = 0;
+void swap(int *a, int *b){int t=*a;*a=*b;*b=t;}
+void insert(int val){
+int i=size++; heap[i]=val;
+while(i && heap[(i-1)/2]<heap[i]){
+swap(&heap[i], &heap[(i-1)/2]); i=(i-1)/2;
+}
+}
+void heapifyDown(int i){
+int l=2*i+1, r=2*i+2, largest=i;
+if(l<size && heap[l]>heap[largest]) largest=l;
+if(r<size && heap[r]>heap[largest]) largest=r;
+if(largest!=i){swap(&heap[i], &heap[largest]); heapifyDown(largest);}
+}
+int deleteRoot(){
+if(!size) return -1;
+int root=heap[0]; heap[0]=heap[--size]; heapifyDown(0); return root;
+}
+void display(){
+if(!size) {printf("Heap empty!\n"); return;}
+for(int i=0;i<size;i++) printf("%d ",heap[i]);
+printf("\n");
+}
+int main(){
+int ch,val;
+while(1){
+printf("\n1.Insert 2.Delete 3.Display 4.Exit\nChoice: ");
+scanf("%d",&ch);
+if(ch==1){printf("Enter value to insert: ");scanf("%d",&val); insert(val);}
+else if(ch==2){val=deleteRoot(); if(val!=-1) printf("Deleted: %d\n",val);}
+else if(ch==3) display();
+else if(ch==4) break;
+else printf("Invalid!\n");
+}
+}
+OUTPUT
+1.Insert 2.Delete 3.Display 4.Exit
+Choice: 1
+Enter value to insert: 60
+1.Insert 2.Delete 3.Display 4.Exit
+Choice: 1
+Enter value to insert: 40
+1.Insert 2.Delete 3.Display 4.Exit
+Choice: 1
+Enter value to insert: 20
+1.Insert 2.Delete 3.Display 4.Exit
+Choice: 1
+Enter value to insert: 30
+1.Insert 2.Delete 3.Display 4.Exit
+Choice: 1
+Enter value to insert: 15
+1.Insert 2.Delete 3.Display 4.Exit
+Choice: 1
+Enter value to insert: 10
+1.Insert 2.Delete 3.Display 4.Exit
+Choice: 2
+Deleted: 90
+1.Insert 2.Delete 3.Display 4.Exit
+Choice: 3
+60 30 40 20 10 15
+1.Insert 2.Delete 3.Display 4.Exit
+Choice: 2
+Deleted: 60
+1.Insert 2.Delete 3.Display 4.Exit
+Choice: 2
+Deleted: 40
+1.Insert 2.Delete 3.Display 4.Exit
+Choice: 3
+30 20 15 10
+1.Insert 2.Delete 3.Display 4.Exit
+Choice: 4
+=== Code Execution Successful ===
+8 B
+#include <stdio.h>
+#define MAX 50
+int heap[MAX], size = 0;
+void swap(int *a, int *b){int t=*a;*a=*b;*b=t;}
+void insert(int val){
+int i=size++; heap[i]=val;
+while(i && heap[(i-1)/2]<heap[i]){
+swap(&heap[i], &heap[(i-1)/2]); i=(i-1)/2;
+}
+}
+void heapifyDown(int i){
+int l=2*i+1, r=2*i+2, largest=i;
+if(l<size && heap[l]>heap[largest]) largest=l;
+if(r<size && heap[r]>heap[largest]) largest=r;
+if(largest!=i){swap(&heap[i], &heap[largest]); heapifyDown(largest);}
+}
+int deleteRoot(){
+if(!size) return -1;
+int root=heap[0]; heap[0]=heap[--size]; heapifyDown(0); return root;
+}
+void display(){
+if(!size) {printf("Heap empty!\n"); return;}
+for(int i=0;i<size;i++) printf("%d ",heap[i]);
+printf("\n");
+}
+int main(){
+int ch,val;
+while(1){
+printf("\n1.Insert 2.Delete 3.Display 4.Exit\nChoice: ");
+scanf("%d",&ch);
+if(ch==1){printf("Enter value to insert: ");scanf("%d",&val); insert(val);}
+else if(ch==2){val=deleteRoot(); if(val!=-1) printf("Deleted: %d\n",val);}
+else if(ch==3) display();
+else if(ch==4) break;
+else printf("Invalid!\n");
+}
+}
+OUTPUT
+1.Insert 2.Delete 3.Display 4.Exit
+Choice: 1
+Enter value to insert: 20
+1.Insert 2.Delete 3.Display 4.Exit
+Choice: 1
+Enter value to insert: 50
+1.Insert 2.Delete 3.Display 4.Exit
+Choice: 1
+Enter value to insert: 60
+1.Insert 2.Delete 3.Display 4.Exit
+Choice: 1
+Enter value to insert: 70
+1.Insert 2.Delete 3.Display 4.Exit
+Choice: 1
+Enter value to insert: 90
+1.Insert 2.Delete 3.Display 4.Exit
+Choice: 1
+Enter value to insert: 100
+1.Insert 2.Delete 3.Display 4.Exit
+Choice: 1
+Enter value to insert: 99
+1.Insert 2.Delete 3.Display 4.Exit
+Choice: 3
+100 70 99 20 60 50 90
+1.Insert 2.Delete 3.Display 4.Exit
+Choice: 2
+Deleted: 100
+1.Insert 2.Delete 3.Display 4.Exit
+Choice: 2
+Deleted: 99
+1.Insert 2.Delete 3.Display 4.Exit
+Choice: 3
+90 70 50 20 60
+1.Insert 2.Delete 3.Display 4.Exit
+Choice: 4
+=== Code Execution Successful ===
+9 A
+#include<stdio.h>
+#define SIZE 10
+int hashtable[SIZE];
+void initialize(){
+for(int i=0;i<SIZE;i++){
+hashtable[i]=-1;
+}
+}
+int hashfunction(int key){
+return key%SIZE;
+}
+void insert(int key){
+int index=hashfunction(key);
+while(hashtable[index]!=-1){
+printf("collision at index %d for key %d ,try next....\n",index,key);
+index=(index+1)%SIZE;
+}
+hashtable[index]=key;
+printf("insertd key %d at index %d\n",key,index);
+}
+void display(){
+printf("\n hashtable\n");
+for(int i=0;i<SIZE;i++){
+if(hashtable[i]!=-1)
+printf("index %d:%d\n",i,hashtable[i]);
+else
+printf("index %d :EMPTY\n",i);
+}
+}
+int main(){
+int n,key;
+initialize();
+printf("enter number of keys to insert:");
+scanf("%d",&n);
+for(int i=0;i<n;i++){
+printf("enter key %d",i+1);
+scanf("%d",&key);
+insert(key);
+}
+display();
+return 0;
+}
+OUTPUT
+enter number of keys to insert:5
+enter key 125
+insertd key 25 at index 5
+enter key 238
+insertd key 38 at index 8
+enter key 344
+insertd key 44 at index 4
+enter key 433
+insertd key 33 at index 3
+enter key 523
+collision at index 3 for key 23 ,try next....
+collision at index 4 for key 23 ,try next....
+collision at index 5 for key 23 ,try next....
+insertd key 23 at index 6
+hashtable
+index 0 :EMPTY
+index 1 :EMPTY
+index 2 :EMPTY
+index 3:33
+index 4:44
+index 5:25
+index 6:23
+index 7 :EMPTY
+index 8:38
+index 9 :EMPTY
+=== Code Execution Successful ===
+9 B
+#include<stdio.h>
+#define SIZE 10
+int hashtable[SIZE];
+void initialize(){
+for(int i=0;i<SIZE;i++){
+hashtable[i]=-1;
+}
+}
+int hashfunction(int key){
+return key%SIZE;
+}
+void insert(int key){
+int index=hashfunction(key);
+while(hashtable[index]!=-1){
+index=(index+1)%SIZE;
+}
+hashtable[index]=key;
+printf("insertd key %d at index %d\n",key,index);
+}
+void display(){
+printf("\n hashtable\n");
+for(int i=0;i<SIZE;i++){
+if(hashtable[i]!=-1)
+printf("index %d:%d\n",i,hashtable[i]);
+else
+printf("index %d :EMPTY\n",i);
+}
+}
+int main(){
+initialize();
+insert(33);
+insert(44);
+insert(25);
+insert(23);
+insert(38);
+display();
+return 0;
+}
+OUTPUT
+insertd key 33 at index 3
+insertd key 44 at index 4
+insertd key 25 at index 5
+insertd key 23 at index 6
+insertd key 38 at index 8
+hashtable
+index 0 :EMPTY
+index 1 :EMPTY
+index 2 :EMPTY
+index 3:33
+index 4:44
+index 5:25
+index 6:23
+index 7 :EMPTY
+index 8:38
+index 9 :EMPTY
+=
+=
+=
+C
+o
+d
+e
+E
+x
+e
+c
+u
+tio
+n
+S
+u
+c
+c
+e
+s
+s
+f
+ul =
+=
+=.</p>
+</body>
+</html>
